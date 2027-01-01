@@ -526,9 +526,24 @@ body {
 .metric-value {
   margin: 10px 0 8px;
   font-family: var(--mono);
-  font-size: var(--text-2xl);
+  font-size: clamp(1.15rem, 1.6vw, 1.7rem);
   font-weight: 500;
   color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.coverage-card h2,
+.lede,
+.metric-note {
+  overflow-wrap: anywhere;
+}
+
+.rank-btn {
+  overflow: hidden;
+}
+
+.rank-bar {
+  max-width: calc(100% - 28px);
 }
 
 .metric-note {
@@ -767,6 +782,17 @@ body {
     grid-template-columns: 1fr;
   }
 
+  .coverage-card,
+  .card,
+  .main {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
   .footer {
     flex-direction: column;
   }
@@ -788,6 +814,220 @@ body {
 
   .hero-copy h2 {
     font-size: 1.35rem;
+  }
+}
+
+.rank-list {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.rank-btn,
+.linkish {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.rank-btn {
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 8px;
+  padding: 8px 0 12px;
+}
+
+.rank-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rank-value,
+.num,
+.detail-id {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.rank-bar,
+.split-bar {
+  position: absolute;
+  left: 28px;
+  bottom: 0;
+  height: 3px;
+  background: var(--accent);
+  opacity: 0.7;
+}
+
+.split-list,
+.filters {
+  display: grid;
+  gap: 10px;
+  margin-top: var(--space-4);
+}
+
+.split-row {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+}
+
+.split-R { background: #d7e2e8; }
+.split-other { background: #8ea0aa; }
+
+.month-chart {
+  display: flex;
+  align-items: end;
+  gap: 4px;
+  min-height: 160px;
+  margin-top: var(--space-4);
+}
+
+.month-col {
+  flex: 1;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  height: 140px;
+}
+
+.month-col span {
+  width: 100%;
+  background: linear-gradient(180deg, var(--accent-strong), rgba(62, 224, 208, 0.2));
+  border-radius: 4px 4px 0 0;
+}
+
+.month-col em {
+  font-style: normal;
+  font-size: 0.62rem;
+  color: var(--text-faint);
+  margin-top: 4px;
+}
+
+.filters {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.filters label {
+  display: grid;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.filters input,
+.filters select {
+  min-height: 38px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  padding: 0 10px;
+  font: inherit;
+}
+
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: var(--space-4) 0;
+}
+
+.table-wrap {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.tx-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.tx-table th,
+.tx-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: normal;
+}
+
+.tx-table td:nth-child(2),
+.tx-table td:nth-child(3) {
+  min-width: 140px;
+  max-width: 240px;
+}
+
+.tx-table th button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.detail-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(2, 4, 6, 0.55);
+  display: grid;
+  justify-items: end;
+}
+
+.detail-panel[hidden] {
+  display: none;
+}
+
+.detail-card {
+  width: min(460px, 100%);
+  height: 100%;
+  overflow: auto;
+  background: #0b1016;
+  border-left: 1px solid var(--line-strong);
+  padding: var(--space-5);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: var(--space-4) 0;
+}
+
+.detail-grid dt {
+  color: var(--text-faint);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.detail-grid dd {
+  margin: 4px 0 0;
+}
+
+.linkish {
+  color: var(--accent-strong);
+}
+
+@media (max-width: 900px) {
+  .filters,
+  .detail-grid {
+    grid-template-columns: 1fr;
   }
 }
 

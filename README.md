@@ -2,23 +2,31 @@
 
 Interactive political-finance research workspace for exploring reported PAC-to-candidate contributions from official FEC bulk data.
 
-This repository currently contains **Milestone 1**: a static Vite application shell deployed to GitHub Pages.
+This repository currently contains **Milestone 2**: a static Vite application with prepared 2025–2026 FEC PAC contribution data.
 
 **Live site:** [https://rselby2024.github.io/pac-money-explorer/](https://rselby2024.github.io/pac-money-explorer/)
 
 ## Current status
 
-Milestone 1 provides:
+Milestone 2 provides:
 
-- A vanilla HTML/CSS/JavaScript application shell
-- A token-based dark interface with self-hosted Inter and JetBrains Mono
-- Bento dashboard cards, sticky top bar, collapsible navigation, and a Ctrl/Cmd-K command palette stub
-- Placeholder sections for Dashboard, Network, Map, Transactions, and Methodology
-- An illustrative 2D canvas hero labeled “Illustration, not data”
-- Animated tab transitions, skeleton loaders, and `prefers-reduced-motion` support
-- GitHub Pages deployment through GitHub Actions
+- Official FEC bulk-file preparation in `scripts/`
+- Static JSON for the top 500 included PACs, recipient candidates, transactions, and candidate-state totals
+- Dashboard metrics, ranked PAC and candidate lists, party split, and monthly activity
+- PAC and candidate detail panels with FEC.gov links
+- Searchable, filterable, sortable transactions with CSV export
+- Command-palette search across PAC and candidate names
 
-FEC data processing and visualizations are not included yet. Placeholder views intentionally show no contribution totals. The hero graphic is decorative and uses no real names or figures.
+Network and Map remain later-milestone views. Totals describe only the included subset and are not complete national PAC totals. The hero graphic is decorative and uses no FEC figures.
+
+Regenerate data locally:
+
+```bash
+python3 scripts/prepare_data.py
+python3 scripts/validate_sources.py
+```
+
+Raw FEC zip files stay out of git.
 
 ## Local development
 
