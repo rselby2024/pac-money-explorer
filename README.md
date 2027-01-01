@@ -40,7 +40,7 @@ The Vite base path is `/pac-money-explorer/` so assets resolve correctly on GitH
 
 Pushes to `main` build `dist/` and deploy it with GitHub Actions (`configure-pages`, `upload-pages-artifact`, `deploy-pages`).
 
-GitHub Pages must be enabled for this repository with **Source** set to **GitHub Actions**.
+GitHub Pages must be enabled for this repository with **Source** set to **GitHub Actions**. The deploy workflow asks `actions/configure-pages` to enable Pages automatically. If that step fails, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**, then re-run the workflow.
 
 ## Project notes
 
