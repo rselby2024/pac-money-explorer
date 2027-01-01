@@ -8,7 +8,7 @@ const sections = [
   { id: 'methodology', label: 'Methodology', hint: 'Sources and scope' },
 ];
 
-export function initChrome({ activateTab }) {
+export function initChrome({ activateTab, getDataset, openPacDetail, openCandidateDetail }) {
   const app = document.getElementById('app');
   const toggle = document.getElementById('nav-toggle');
   const palette = document.getElementById('command-palette');
@@ -51,40 +51,65 @@ export function initChrome({ activateTab }) {
 
   function renderPalette(query = '') {
     const needle = query.trim().toLowerCase();
-    const matches = sections.filter((section) =>
-      `${section.label} ${section.hint}`.toLowerCase().includes(needle)
-    );
+    const matches = [];
+    sections
+      .filter((section) => `${section.label} ${section.hint}`.toLowerCase().includes(needle))
+      .forEach((section) => matches.push({ kind: 'section', id: section.id, label: section.label, hint: section.hint }));
+
+    const data = getDataset?.();
+    if (data && needle) {
+      data.pacs
+        .filter((pac) => `${pac.name} ${pac.id} ${pac.connectedOrg}`.toLowerCase().includes(needle))
+        .slice(0, 8)
+        .forEach((pac) => matches.push({ kind: 'pac', id: pac.id, label: pac.name, hint: `PAC · ${pac.id}` }));
+      data.candidates
+        .filter((candidate) => `${candidate.name} ${candidate.id} ${candidate.state}`.toLowerCase().includes(needle))
+        .slice(0, 8)
+        .forEach((candidate) =>
+          matches.push({ kind: 'candidate', id: candidate.id, label: candidate.name, hint: `Candidate · ${candidate.state || candidate.id}` })
+        );
+    }
 
     paletteList.innerHTML = '';
 
     if (!matches.length) {
       const empty = document.createElement('li');
       empty.className = 'palette-empty';
-      empty.textContent = 'No matching sections';
+      empty.textContent = 'No matching sections, PACs, or candidates';
       paletteList.append(empty);
       return;
     }
 
-    matches.forEach((section, index) => {
+    matches.forEach((entry, index) => {
       const item = document.createElement('li');
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'palette-item';
       button.role = 'option';
-      button.dataset.tab = section.id;
-      button.innerHTML = `<span>${section.label}</span><span>${section.hint}</span>`;
+      button.dataset.kind = entry.kind;
+      button.dataset.id = entry.id;
+      button.innerHTML = `<span>${entry.label}</span><span>${entry.hint}</span>`;
       if (index === 0) button.classList.add('is-active');
-      button.addEventListener('click', () => choose(section.id));
+      button.addEventListener('click', () => choose(entry));
       item.append(button);
       paletteList.append(item);
     });
   }
 
-  function choose(tabId) {
-    const tab = document.getElementById(`tab-${tabId}`);
-    if (tab) activateTab(tab);
+  function choose(entry) {
+    const data = getDataset?.();
+    if (entry.kind === 'pac' && data) {
+      const pac = data.pacById.get(entry.id);
+      if (pac) openPacDetail(pac);
+    } else if (entry.kind === 'candidate' && data) {
+      const candidate = data.candidateById.get(entry.id);
+      if (candidate) openCandidateDetail(candidate);
+    } else {
+      const tab = document.getElementById(`tab-${entry.id}`);
+      if (tab) activateTab(tab);
+      tab?.focus();
+    }
     palette.close();
-    tab?.focus();
   }
 
   function openPalette() {
@@ -127,11 +152,11 @@ export function initChrome({ activateTab }) {
       items[next].focus();
     } else if (event.key === 'Enter' && document.activeElement?.classList.contains('palette-item')) {
       event.preventDefault();
-      choose(document.activeElement.dataset.tab);
+      choose({ kind: document.activeElement.dataset.kind, id: document.activeElement.dataset.id });
     } else if (event.key === 'Enter' && document.activeElement === paletteInput) {
       event.preventDefault();
       const first = items[0];
-      if (first) choose(first.dataset.tab);
+      if (first) choose({ kind: first.dataset.kind, id: first.dataset.id });
     }
   });
 }

@@ -46,8 +46,8 @@
         </button>
 
         <div class="topbar-meta">
-          <span class="chip">Milestone 1</span>
-          <span class="chip chip-quiet">Cycle 2026</span>
+          <span class="chip">2025–26 cycle</span>
+          <span class="chip chip-quiet">Direct PAC contributions</span>
         </div>
       </header>
 
@@ -83,6 +83,56 @@
         <main id="main" class="main">
           <section class="panel is-active" role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard" data-panel="dashboard">
             <div class="bento">
+              <article class="card card-span-4 coverage-card">
+                <p class="eyebrow">Included dataset</p>
+                <h2 id="coverage-badge">Loading FEC records…</h2>
+                <p class="lede" id="coverage-note">Totals will describe only the prepared subset.</p>
+                <p class="metric-note" id="metric-ie"></p>
+              </article>
+
+              <article class="card metric-card">
+                <p class="metric-label">Direct contributions</p>
+                <p class="metric-value" id="metric-total">—</p>
+                <p class="metric-note">Included top 500 PACs</p>
+              </article>
+              <article class="card metric-card">
+                <p class="metric-label">Included PACs</p>
+                <p class="metric-value" id="metric-pacs">—</p>
+                <p class="metric-note">Ranked by net direct giving</p>
+              </article>
+              <article class="card metric-card">
+                <p class="metric-label">Recipient candidates</p>
+                <p class="metric-value" id="metric-candidates">—</p>
+                <p class="metric-note">Joined to the candidate master</p>
+              </article>
+              <article class="card metric-card">
+                <p class="metric-label">Transactions</p>
+                <p class="metric-value" id="metric-transactions">—</p>
+                <p class="metric-note">Direct contribution records</p>
+              </article>
+
+              <article class="card card-span-2">
+                <p class="eyebrow">Top PACs</p>
+                <h3>Largest included direct totals</h3>
+                <ol class="rank-list" id="top-pacs"></ol>
+              </article>
+              <article class="card card-span-2">
+                <p class="eyebrow">Top recipients</p>
+                <h3>Candidates receiving the most from included PACs</h3>
+                <ol class="rank-list" id="top-candidates"></ol>
+              </article>
+
+              <article class="card card-span-2">
+                <p class="eyebrow">Party split</p>
+                <h3>Direct contributions by recipient party</h3>
+                <div id="party-split" class="split-list"></div>
+              </article>
+              <article class="card card-span-2">
+                <p class="eyebrow">Activity over time</p>
+                <h3>Monthly direct contribution totals</h3>
+                <div id="monthly-chart" class="month-chart" aria-label="Monthly contribution totals"></div>
+              </article>
+
               <article class="card card-hero">
                 <div class="hero-copy">
                   <p class="eyebrow">Illustrative workspace</p>
@@ -95,54 +145,6 @@
                   <canvas id="hero-canvas" width="960" height="320" aria-hidden="true"></canvas>
                   <figcaption id="hero-caption">Illustration, not data</figcaption>
                 </figure>
-              </article>
-
-              <article class="card metric-card">
-                <p class="metric-label">Total contributions</p>
-                <p class="metric-value" aria-hidden="true">—</p>
-                <div class="skeleton" aria-hidden="true"></div>
-                <p class="metric-note">Data coming in Milestone 2</p>
-              </article>
-              <article class="card metric-card">
-                <p class="metric-label">Included PACs</p>
-                <p class="metric-value" aria-hidden="true">—</p>
-                <div class="skeleton" aria-hidden="true"></div>
-                <p class="metric-note">Data coming in Milestone 2</p>
-              </article>
-              <article class="card metric-card">
-                <p class="metric-label">Recipient candidates</p>
-                <p class="metric-value" aria-hidden="true">—</p>
-                <div class="skeleton" aria-hidden="true"></div>
-                <p class="metric-note">Data coming in Milestone 2</p>
-              </article>
-              <article class="card metric-card">
-                <p class="metric-label">Transactions</p>
-                <p class="metric-value" aria-hidden="true">—</p>
-                <div class="skeleton" aria-hidden="true"></div>
-                <p class="metric-note">Data coming in Milestone 2</p>
-              </article>
-
-              <article class="card card-span-2">
-                <p class="eyebrow">Dataset status</p>
-                <h3>National overview</h3>
-                <p class="lede">
-                  Summary metrics, top PACs, and top recipients will appear here after the FEC data pipeline is in place. This shell does not display contribution totals.
-                </p>
-                <div class="skeleton-stack" aria-hidden="true">
-                  <div class="skeleton skeleton-lg"></div>
-                  <div class="skeleton"></div>
-                  <div class="skeleton skeleton-sm"></div>
-                </div>
-              </article>
-
-              <article class="card card-span-2">
-                <p class="eyebrow">Coverage</p>
-                <h3>Preparation queue</h3>
-                <ul class="status-list">
-                  <li><span>Source files</span><span class="status-pill">Pending Milestone 2</span></li>
-                  <li><span>Schema validation</span><span class="status-pill">Pending Milestone 2</span></li>
-                  <li><span>Static JSON</span><span class="status-pill">Pending Milestone 2</span></li>
-                </ul>
               </article>
             </div>
           </section>
@@ -158,14 +160,10 @@
               </article>
               <article class="card card-span-4 placeholder-stage">
                 <p class="eyebrow">Visualization</p>
-                <h3>Data coming in Milestone 2</h3>
+                <h3>Network view is scheduled for a later milestone</h3>
                 <p class="lede">
-                  Network nodes and edges will represent documented FEC contribution records only. This view is not available in the application shell.
+                  Relationship data is now prepared, but this tab still does not draw a graph. Use Dashboard and Transactions to inspect the included PAC and candidate records.
                 </p>
-                <div class="skeleton-stack" aria-hidden="true">
-                  <div class="skeleton skeleton-lg"></div>
-                  <div class="skeleton"></div>
-                </div>
               </article>
             </div>
           </section>
@@ -181,14 +179,10 @@
               </article>
               <article class="card card-span-4 placeholder-stage">
                 <p class="eyebrow">Geography</p>
-                <h3>Data coming in Milestone 2</h3>
+                <h3>Map view is scheduled for a later milestone</h3>
                 <p class="lede">
-                  No state aggregates are loaded yet. A PAC mailing address is not treated as a contribution location.
+                  State totals are prepared from candidate office state. A candidate’s state is not necessarily the transaction location, and a PAC mailing address is not a contribution location.
                 </p>
-                <div class="skeleton-stack" aria-hidden="true">
-                  <div class="skeleton skeleton-lg"></div>
-                  <div class="skeleton skeleton-sm"></div>
-                </div>
               </article>
             </div>
           </section>
@@ -199,20 +193,49 @@
                 <p class="eyebrow">Included records</p>
                 <h2>Transactions</h2>
                 <p class="lede">
-                  Search, sort, filter, and CSV export will operate on the prepared transaction set.
+                  Direct contributions from the top 500 included PACs. Individual contributor records are not included.
                 </p>
-              </article>
-              <article class="card card-span-4">
-                <p class="eyebrow">Records</p>
-                <h3>Data coming in Milestone 2</h3>
-                <p class="lede">
-                  No transaction rows are shown in this milestone. Individual contributor records will not be included.
-                </p>
-                <div class="table-skel" aria-hidden="true">
-                  <div class="skeleton"></div>
-                  <div class="skeleton"></div>
-                  <div class="skeleton"></div>
-                  <div class="skeleton"></div>
+                <form class="filters" id="tx-filters">
+                  <label>Search <input id="tx-query" type="search" placeholder="PAC or candidate" /></label>
+                  <label>Party <select id="tx-party"></select></label>
+                  <label>State <select id="tx-state"></select></label>
+                  <label>Office
+                    <select id="tx-office">
+                      <option value="">All offices</option>
+                      <option value="H">House</option>
+                      <option value="S">Senate</option>
+                      <option value="P">President</option>
+                    </select>
+                  </label>
+                  <label>Min amount <input id="tx-min" type="number" inputmode="decimal" /></label>
+                  <label>Max amount <input id="tx-max" type="number" inputmode="decimal" /></label>
+                  <label>From <input id="tx-from" type="date" /></label>
+                  <label>To <input id="tx-to" type="date" /></label>
+                </form>
+                <div class="table-toolbar">
+                  <p id="tx-count">Loading records…</p>
+                  <button type="button" class="chip" id="tx-export">Export filtered CSV</button>
+                </div>
+                <div class="table-wrap">
+                  <table class="tx-table">
+                    <thead>
+                      <tr>
+                        <th><button type="button" data-sort="date">Date</button></th>
+                        <th><button type="button" data-sort="pacName">PAC</button></th>
+                        <th><button type="button" data-sort="candidateName">Candidate</button></th>
+                        <th><button type="button" data-sort="party">Party</button></th>
+                        <th><button type="button" data-sort="office">Office</button></th>
+                        <th><button type="button" data-sort="state">State</button></th>
+                        <th><button type="button" data-sort="amount">Amount</button></th>
+                      </tr>
+                    </thead>
+                    <tbody id="tx-body"></tbody>
+                  </table>
+                </div>
+                <div class="table-toolbar">
+                  <button type="button" class="chip" id="tx-prev">Previous</button>
+                  <p id="tx-page">Page 1</p>
+                  <button type="button" class="chip" id="tx-next">Next</button>
                 </div>
               </article>
             </div>
@@ -223,34 +246,40 @@
               <article class="card card-span-4">
                 <p class="eyebrow">Sources and scope</p>
                 <h2>Methodology</h2>
-                <p class="lede">
-                  PAC Money Explorer is a static proof of concept. It will consume official FEC bulk data prepared locally into JSON.
+                <p class="lede" id="method-coverage">Loading methodology…</p>
+              </article>
+              <article class="card card-span-2">
+                <h3>Sources</h3>
+                <ul>
+                  <li><a href="https://www.fec.gov/files/bulk-downloads/2026/pas226.zip" rel="noreferrer">PAS2 2026 bulk file</a></li>
+                  <li><a href="https://www.fec.gov/files/bulk-downloads/2026/cm26.zip" rel="noreferrer">Committee master 2026</a></li>
+                  <li><a href="https://www.fec.gov/files/bulk-downloads/2026/cn26.zip" rel="noreferrer">Candidate master 2026</a></li>
+                  <li><a href="https://www.fec.gov/campaign-finance-data/contributions-committees-candidates-file-description/" rel="noreferrer">PAS2 file description</a></li>
+                  <li><a href="https://www.fec.gov/campaign-finance-data/transaction-type-code-descriptions/" rel="noreferrer">Transaction type codes</a></li>
+                  <li><a href="https://www.fec.gov/campaign-finance-data/committee-type-code-descriptions/" rel="noreferrer">Committee type codes</a></li>
+                </ul>
+                <p id="method-dates"></p>
+              </article>
+              <article class="card card-span-2">
+                <h3>Included records</h3>
+                <p>
+                  A PAC is a committee with type N, Q, V, or W. N and Q are nonqualified and qualified PACs, including separate segregated funds. V and W are hybrid PACs. Default totals use transaction type 24K, a contribution to a nonaffiliated committee.
+                </p>
+                <p>
+                  The site then keeps the top 500 of those PACs by net direct contributions. Independent expenditures 24E and 24A are stored as separate labeled metrics.
                 </p>
               </article>
               <article class="card card-span-2">
-                <h3>Current status</h3>
+                <h3>Excluded records and handling</h3>
                 <p>
-                  Milestone 1 is the application shell and GitHub Pages deployment. FEC parsing, aggregation, and data visualizations have not started. The hero graphic is an illustration, not data.
-                </p>
-              </article>
-              <article class="card card-span-2">
-                <h3>Intended source</h3>
-                <p>
-                  Later milestones will use the FEC bulk committee-to-candidate contributions file (pas2) for the 2026 cycle. Schema details will be verified against the official files before any parser is written.
+                  Party committees, candidate committees, Super PACs, communication costs, coordinated party expenditures, and in-kind 24Z rows are excluded from default totals. Memo-coded rows are excluded from sums because the FEC memo flag means the amount is not part of the reported total. Negative amounts, including voids and refunds, remain in the net totals.
                 </p>
               </article>
               <article class="card card-span-2">
                 <h3>What this site will not claim</h3>
                 <p>
-                  Reported contributions are not evidence of hidden influence, coordination, or causation. Partial or sample data will not be presented as complete national totals.
+                  A reported contribution does not imply wrongdoing, coordination, or causation. These figures are not complete national PAC totals. The hero graphic is an illustration, not data.
                 </p>
-              </article>
-              <article class="card card-span-2">
-                <h3>Official FEC resources</h3>
-                <ul>
-                  <li><a href="https://www.fec.gov/data/browse-data/" rel="noreferrer">FEC browse data</a></li>
-                  <li><a href="https://www.fec.gov/data/browse-data/?tab=bulk-data" rel="noreferrer">FEC bulk data</a></li>
-                </ul>
               </article>
             </div>
           </section>
@@ -259,9 +288,16 @@
 
       <footer class="footer">
         <p>Static client-side application · No live FEC API · No user accounts</p>
-        <p>Placeholder views only · Data coming in Milestone 2</p>
+        <p>Included subset only · Not a complete national total</p>
       </footer>
     </div>
+
+    <aside class="detail-panel" id="detail-panel" hidden>
+      <div class="detail-card" role="dialog" aria-modal="true" aria-labelledby="detail-body">
+        <button class="icon-btn" id="detail-close" type="button" aria-label="Close detail panel">Esc</button>
+        <div id="detail-body"></div>
+      </div>
+    </aside>
 
     <dialog class="palette" id="command-palette" aria-labelledby="palette-title">
       <form method="dialog" class="palette-form" id="palette-form">
@@ -270,9 +306,9 @@
           <button class="icon-btn" value="cancel" aria-label="Close command palette">Esc</button>
         </div>
         <label class="sr-only" for="palette-input">Search sections</label>
-        <input id="palette-input" type="search" placeholder="Jump to a section…" autocomplete="off" />
-        <ul class="palette-list" id="palette-list" role="listbox" aria-label="Workspace sections"></ul>
-        <p class="palette-hint">Search is a navigation stub in Milestone 1. No FEC records are indexed yet.</p>
+        <input id="palette-input" type="search" placeholder="Search PACs, candidates, or sections…" autocomplete="off" />
+        <ul class="palette-list" id="palette-list" role="listbox" aria-label="Search results"></ul>
+        <p class="palette-hint">Search covers included PAC and candidate names, plus workspace sections.</p>
       </form>
     </dialog>
 
