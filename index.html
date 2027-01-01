@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="PAC Money Explorer — a research workspace for reported PAC-to-candidate contributions from official FEC bulk data."
+    />
+    <meta name="theme-color" content="#05070a" />
+    <title>PAC Money Explorer</title>
+    <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="noise" aria-hidden="true"></div>
+
+    <div class="app" id="app">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button
+            class="icon-btn"
+            id="nav-toggle"
+            type="button"
+            aria-controls="sidebar"
+            aria-expanded="true"
+            aria-label="Collapse navigation"
+          >
+            <span class="icon-bars" aria-hidden="true"></span>
+          </button>
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <div>
+              <p class="brand-kicker">Civic finance workspace</p>
+              <h1 class="brand-name">PAC Money Explorer</h1>
+            </div>
+          </div>
+        </div>
+
+        <button class="search-trigger" id="search-trigger" type="button" aria-haspopup="dialog" aria-controls="command-palette">
+          <span>Search workspace</span>
+          <kbd class="kbd" id="search-hotkey">Ctrl K</kbd>
+        </button>
+
+        <div class="topbar-meta">
+          <span class="chip">Milestone 1</span>
+          <span class="chip chip-quiet">Cycle 2026</span>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside class="sidebar" id="sidebar">
+          <nav class="nav" aria-label="Primary">
+            <p class="nav-label">Workspace</p>
+            <div class="nav-list" role="tablist" aria-orientation="vertical">
+              <button class="nav-item is-active" type="button" role="tab" id="tab-dashboard" aria-controls="panel-dashboard" aria-selected="true" data-tab="dashboard">
+                <span class="nav-index">01</span>
+                Dashboard
+              </button>
+              <button class="nav-item" type="button" role="tab" id="tab-network" aria-controls="panel-network" aria-selected="false" data-tab="network">
+                <span class="nav-index">02</span>
+                Network
+              </button>
+              <button class="nav-item" type="button" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="false" data-tab="map">
+                <span class="nav-index">03</span>
+                Map
+              </button>
+              <button class="nav-item" type="button" role="tab" id="tab-transactions" aria-controls="panel-transactions" aria-selected="false" data-tab="transactions">
+                <span class="nav-index">04</span>
+                Transactions
+              </button>
+              <button class="nav-item" type="button" role="tab" id="tab-methodology" aria-controls="panel-methodology" aria-selected="false" data-tab="methodology">
+                <span class="nav-index">05</span>
+                Methodology
+              </button>
+            </div>
+          </nav>
+        </aside>
+
+        <main id="main" class="main">
+          <section class="panel is-active" role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard" data-panel="dashboard">
+            <div class="bento">
+              <article class="card card-hero">
+                <div class="hero-copy">
+                  <p class="eyebrow">Illustrative workspace</p>
+                  <h2>Committee-to-candidate flow</h2>
+                  <p class="lede">
+                    Abstract nodes and pulses show the intended relationship view. This graphic is decorative and is not drawn from FEC records.
+                  </p>
+                </div>
+                <figure class="hero-figure">
+                  <canvas id="hero-canvas" width="960" height="320" aria-hidden="true"></canvas>
+                  <figcaption id="hero-caption">Illustration, not data</figcaption>
+                </figure>
+              </article>
+
+              <article class="card metric-card">
+                <p class="metric-label">Total contributions</p>
+                <p class="metric-value" aria-hidden="true">—</p>
+                <div class="skeleton" aria-hidden="true"></div>
+                <p class="metric-note">Data coming in Milestone 2</p>
+              </article>
+              <article class="card metric-card">
+                <p class="metric-label">Included PACs</p>
+                <p class="metric-value" aria-hidden="true">—</p>
+                <div class="skeleton" aria-hidden="true"></div>
+                <p class="metric-note">Data coming in Milestone 2</p>
+              </article>
+              <article class="card metric-card">
+                <p class="metric-label">Recipient candidates</p>
+                <p class="metric-value" aria-hidden="true">—</p>
+                <div class="skeleton" aria-hidden="true"></div>
+                <p class="metric-note">Data coming in Milestone 2</p>
+              </article>
+              <article class="card metric-card">
+                <p class="metric-label">Transactions</p>
+                <p class="metric-value" aria-hidden="true">—</p>
+                <div class="skeleton" aria-hidden="true"></div>
+                <p class="metric-note">Data coming in Milestone 2</p>
+              </article>
+
+              <article class="card card-span-2">
+                <p class="eyebrow">Dataset status</p>
+                <h3>National overview</h3>
+                <p class="lede">
+                  Summary metrics, top PACs, and top recipients will appear here after the FEC data pipeline is in place. This shell does not display contribution totals.
+                </p>
+                <div class="skeleton-stack" aria-hidden="true">
+                  <div class="skeleton skeleton-lg"></div>
+                  <div class="skeleton"></div>
+                  <div class="skeleton skeleton-sm"></div>
+                </div>
+              </article>
+
+              <article class="card card-span-2">
+                <p class="eyebrow">Coverage</p>
+                <h3>Preparation queue</h3>
+                <ul class="status-list">
+                  <li><span>Source files</span><span class="status-pill">Pending Milestone 2</span></li>
+                  <li><span>Schema validation</span><span class="status-pill">Pending Milestone 2</span></li>
+                  <li><span>Static JSON</span><span class="status-pill">Pending Milestone 2</span></li>
+                </ul>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel" role="tabpanel" id="panel-network" aria-labelledby="tab-network" data-panel="network" hidden>
+            <div class="bento">
+              <article class="card card-span-4">
+                <p class="eyebrow">PAC-to-candidate relationships</p>
+                <h2>Network</h2>
+                <p class="lede">
+                  A 2D relationship graph will be the primary view. Optional 3D rendering is planned for a later milestone and will remain non-essential.
+                </p>
+              </article>
+              <article class="card card-span-4 placeholder-stage">
+                <p class="eyebrow">Visualization</p>
+                <h3>Data coming in Milestone 2</h3>
+                <p class="lede">
+                  Network nodes and edges will represent documented FEC contribution records only. This view is not available in the application shell.
+                </p>
+                <div class="skeleton-stack" aria-hidden="true">
+                  <div class="skeleton skeleton-lg"></div>
+                  <div class="skeleton"></div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel" role="tabpanel" id="panel-map" aria-labelledby="tab-map" data-panel="map" hidden>
+            <div class="bento">
+              <article class="card card-span-4">
+                <p class="eyebrow">State-level geography</p>
+                <h2>Map</h2>
+                <p class="lede">
+                  The geographic view will use a US state choropleth. The mapping rule will be documented when data is prepared.
+                </p>
+              </article>
+              <article class="card card-span-4 placeholder-stage">
+                <p class="eyebrow">Geography</p>
+                <h3>Data coming in Milestone 2</h3>
+                <p class="lede">
+                  No state aggregates are loaded yet. A PAC mailing address is not treated as a contribution location.
+                </p>
+                <div class="skeleton-stack" aria-hidden="true">
+                  <div class="skeleton skeleton-lg"></div>
+                  <div class="skeleton skeleton-sm"></div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel" role="tabpanel" id="panel-transactions" aria-labelledby="tab-transactions" data-panel="transactions" hidden>
+            <div class="bento">
+              <article class="card card-span-4">
+                <p class="eyebrow">Included records</p>
+                <h2>Transactions</h2>
+                <p class="lede">
+                  Search, sort, filter, and CSV export will operate on the prepared transaction set.
+                </p>
+              </article>
+              <article class="card card-span-4">
+                <p class="eyebrow">Records</p>
+                <h3>Data coming in Milestone 2</h3>
+                <p class="lede">
+                  No transaction rows are shown in this milestone. Individual contributor records will not be included.
+                </p>
+                <div class="table-skel" aria-hidden="true">
+                  <div class="skeleton"></div>
+                  <div class="skeleton"></div>
+                  <div class="skeleton"></div>
+                  <div class="skeleton"></div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel" role="tabpanel" id="panel-methodology" aria-labelledby="tab-methodology" data-panel="methodology" hidden>
+            <div class="bento">
+              <article class="card card-span-4">
+                <p class="eyebrow">Sources and scope</p>
+                <h2>Methodology</h2>
+                <p class="lede">
+                  PAC Money Explorer is a static proof of concept. It will consume official FEC bulk data prepared locally into JSON.
+                </p>
+              </article>
+              <article class="card card-span-2">
+                <h3>Current status</h3>
+                <p>
+                  Milestone 1 is the application shell and GitHub Pages deployment. FEC parsing, aggregation, and data visualizations have not started. The hero graphic is an illustration, not data.
+                </p>
+              </article>
+              <article class="card card-span-2">
+                <h3>Intended source</h3>
+                <p>
+                  Later milestones will use the FEC bulk committee-to-candidate contributions file (pas2) for the 2026 cycle. Schema details will be verified against the official files before any parser is written.
+                </p>
+              </article>
+              <article class="card card-span-2">
+                <h3>What this site will not claim</h3>
+                <p>
+                  Reported contributions are not evidence of hidden influence, coordination, or causation. Partial or sample data will not be presented as complete national totals.
+                </p>
+              </article>
+              <article class="card card-span-2">
+                <h3>Official FEC resources</h3>
+                <ul>
+                  <li><a href="https://www.fec.gov/data/browse-data/" rel="noreferrer">FEC browse data</a></li>
+                  <li><a href="https://www.fec.gov/data/browse-data/?tab=bulk-data" rel="noreferrer">FEC bulk data</a></li>
+                </ul>
+              </article>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <footer class="footer">
+        <p>Static client-side application · No live FEC API · No user accounts</p>
+        <p>Placeholder views only · Data coming in Milestone 2</p>
+      </footer>
+    </div>
+
+    <dialog class="palette" id="command-palette" aria-labelledby="palette-title">
+      <form method="dialog" class="palette-form" id="palette-form">
+        <div class="palette-head">
+          <h2 id="palette-title">Command palette</h2>
+          <button class="icon-btn" value="cancel" aria-label="Close command palette">Esc</button>
+        </div>
+        <label class="sr-only" for="palette-input">Search sections</label>
+        <input id="palette-input" type="search" placeholder="Jump to a section…" autocomplete="off" />
+        <ul class="palette-list" id="palette-list" role="listbox" aria-label="Workspace sections"></ul>
+        <p class="palette-hint">Search is a navigation stub in Milestone 1. No FEC records are indexed yet.</p>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
