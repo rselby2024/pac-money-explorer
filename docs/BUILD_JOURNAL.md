@@ -30,8 +30,9 @@ Placeholder copy uses “Data coming in Milestone 2” and does not show fabrica
 - Local `npm run build`
 - Local preview under the `/pac-money-explorer/` base path, including JS, CSS, and self-hosted fonts
 - Tab switching, collapsible nav, and command palette stub
-- GitHub Actions deploy
-- Live URL asset check after Pages is available
+- GitHub Actions deploy: production build succeeded; `actions/configure-pages` failed because Pages was not enabled
+- Live URL `https://rselby2024.github.io/pac-money-explorer/` returned GitHub Pages “Site not found”
+- Follow-up: enable Pages from the workflow with `configure-pages` `enablement: true`, and add a favicon so browsers do not request a missing icon
 
 ### Later-milestone notes
 
